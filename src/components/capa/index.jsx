@@ -1,53 +1,70 @@
 import Image from "next/image";
 
-import capaCafe from '../../assets/capaCafe.png';
-import capaFundo from '../../assets/capaFundo.png';
-import capaLogo from '../../assets/capaLogo.png'
-import Grao1 from '../../assets/graoDeCafe1.png';
-import Grao2 from '../../assets/graoDeCafe2.png';
-import Grao3 from '../../assets/graoDeCafe3.png';
-import Grao4 from '../../assets/graoDeCafe4.png';
+import capaCafe from "@/assets/capaCafe.png";
+import capaFundo from "@/assets/capaFundo.png";
+import capaLogo from "@/assets/capaLogo.png";
+import grao1 from "@/assets/graoDeCafe1.png";
+import grao2 from "@/assets/graoDeCafe2.png";
+import grao3 from "@/assets/graoDeCafe3.png";
+import grao4 from "@/assets/graoDeCafe4.png";
 
-import Graos from "./graos";
+const graos = [
+  { src: grao1, duration: "2s", direction: "alternate-reverse" },
+  { src: grao2, duration: "6s", direction: "alternate-reverse" },
+  { src: grao3, duration: "3s", direction: "alternate" },
+  { src: grao4, duration: "7s", direction: "alternate" },
+];
 
-import './index.css';
+// Todas as camadas dividem a mesma largura; no celular a arte é ampliada
+// para o logo continuar legível.
+const layer = "absolute top-0 left-0 h-auto w-full select-none";
+const sizes = "(max-width: 640px) 130vw, 100vw";
 
 export default function Capa() {
-    return (
-        <section className="w-full">
+  return (
+    <section className="relative isolate aspect-square w-full overflow-hidden sm:aspect-[1440/1000]">
+      <h1 className="sr-only">WorkCoffee: coffee for a good work</h1>
 
-            <Image
-                src={capaLogo}
-                alt="Logotipo da marca WorkCoffee"
-                objectFit="contain"
-                className="w-full max-w-screen relative z-50 mb-[-90%] sombra"
-                quality={100}
-                draggable={false}
-            />
+      <div className="absolute inset-x-[-15%] top-[10%] aspect-[1440/1288] sm:inset-x-0 sm:top-0">
+        <Image
+          src={capaLogo}
+          alt=""
+          sizes={sizes}
+          loading="eager"
+          fetchPriority="high"
+          draggable={false}
+          className={`${layer} z-40 drop-shadow-[0_0_1rem_#000000a2]`}
+        />
+        <Image
+          src={capaCafe}
+          alt="Café com latte art sendo servido"
+          sizes={sizes}
+          loading="eager"
+          draggable={false}
+          className={`${layer} z-30`}
+        />
+        <Image
+          src={capaFundo}
+          alt=""
+          sizes={sizes}
+          loading="eager"
+          draggable={false}
+          className={`${layer} z-10 motion-safe:animate-fundo`}
+        />
 
-            <Image
-                src={capaCafe}
-                alt="café da Workcoffee"
-                objectFit="contain"
-                className="w-full max-w-screen relative z-40 mb-[-90%] cafeAnimation"
-                quality={100}
-                draggable={false}
-            />
-
-            <Image
-                src={capaFundo}
-                alt="brend da WorkCoffee"
-                objectFit="contain"
-                className="w-full max-w-screen relative mb-[-70%] z-10 fundoAnimation"
-                quality={100}
-                draggable={false}
-            />
-
-            <Graos image={Grao1} key={1} id={1} duration={'2s'} reverse={true} />
-            <Graos image={Grao2} key={2} id={2} duration={'6s'} reverse={true} />
-            <Graos image={Grao3} key={3} id={3} duration={'3s'} reverse={false} />
-            <Graos image={Grao4} key={4} id={4} duration={'7s'} reverse={false} m={true}/>
-
-        </section>
-    );
+        {graos.map(({ src, duration, direction }) => (
+          <Image
+            key={src.src}
+            src={src}
+            alt=""
+            sizes={sizes}
+            loading="eager"
+            draggable={false}
+            style={{ animationDuration: duration, animationDirection: direction }}
+            className={`${layer} z-20 drop-shadow-[0_0_1rem_#000000a2] motion-safe:animate-grao`}
+          />
+        ))}
+      </div>
+    </section>
+  );
 }

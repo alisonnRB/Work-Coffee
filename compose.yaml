@@ -1,0 +1,27 @@
+services:
+  web:
+    build:
+      context: .
+      target: runner
+    image: workcoffee:latest
+    ports:
+      - "${PORT:-3000}:3000"
+    init: true
+    restart: unless-stopped
+
+  # docker compose --profile dev up dev
+  dev:
+    profiles: [dev]
+    build:
+      context: .
+      target: dev
+    image: workcoffee:dev
+    ports:
+      - "${PORT:-3000}:3000"
+    init: true
+    environment:
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next

@@ -1,22 +1,24 @@
 import Capa from "@/components/MenuPageComponents/capa";
 import Filter from "@/components/MenuPageComponents/filter";
 import MenuS from "@/components/MenuPageComponents/menu";
+import menu from "@/script/menu";
 
-import { notFound } from 'next/navigation';
+export const metadata = { title: "Menu" };
 
-export default function Menu({ params }) {
-    const slug = params.type;
-    const validSlugs = ['coffee', 'salt', 'swit'];
+export const dynamicParams = false;
 
-    if (!validSlugs.includes(slug)) {
-        notFound();
-    }
+export function generateStaticParams() {
+  return Object.keys(menu).map((type) => ({ type }));
+}
 
-    return (
-        <main className="flex flex-col bg-white">
-            <Capa />
-            <Filter food={params.type} />
-            <MenuS food={params.type} />
-        </main>
-    )
+export default async function Menu({ params }) {
+  const { type } = await params;
+
+  return (
+    <main className="flex flex-col bg-white">
+      <Capa />
+      <Filter food={type} />
+      <MenuS food={type} />
+    </main>
+  );
 }

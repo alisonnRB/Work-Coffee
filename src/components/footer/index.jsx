@@ -1,86 +1,63 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
-import brand from "../../assets/workCoffeeBrand.png";
-import facebook from "../../assets/facebook.svg";
-import instagran from "../../assets/instagran.svg";
-import send from '../../assets/emailSend.svg';
+import brand from "@/assets/workCoffeeBrand.png";
+import facebook from "@/assets/facebook.svg";
+import instagram from "@/assets/instagran.svg";
+import Newsletter from "./newsletter";
 
-import './index.css';
+const pages = [
+  { href: "/about", label: "About" },
+  { href: "/menu/coffee", label: "Menu" },
+  { href: "/plans", label: "Plans" },
+  { href: "/contact", label: "Contact" },
+];
+
+const social = [
+  { href: "https://www.facebook.com/?locale=pt_BR", label: "Facebook", icon: facebook },
+  { href: "https://www.instagram.com/", label: "Instagram", icon: instagram },
+];
 
 export default function Footer() {
-    return (
-        <footer className="bg-green justify-items-center footer-info py-8 fote grid grid-cols-3 text-white">
+  return (
+    <footer className="mt-auto bg-green px-6 py-10 font-footer text-white">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
+        <section className="flex flex-col items-start justify-between gap-8">
+          <Link href="/">
+            <Image src={brand} alt="WorkCoffee" className="h-auto w-32 sm:w-40" />
+          </Link>
 
-            <section className="flex flex-col gap-[9vh] max-w-[50%]">
-                <Link href={'/'}>
-                    <Image
-                        alt="marca e logotipo da workCoffee"
-                        src={brand}
-                        objectFit="contain"
-                        quality={100}
-                    />
-                </Link>
+          <div className="flex flex-col gap-2">
+            <h2>Follow us:</h2>
+            <div className="flex gap-4">
+              {social.map(({ href, label, icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                  <Image src={icon} alt="" className="size-8" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                <span className="flex flex-col gap-1">
-                    <h6 className="text-white subTitle-follow">Follow us:</h6>
+        <section className="flex flex-col gap-4 justify-self-center">
+          <h2 className="text-2xl font-semibold">Páginas</h2>
+          <nav aria-label="Rodapé" className="flex flex-col gap-2">
+            {pages.map(({ href, label }) => (
+              <Link key={href} href={href} className="hover:text-gold">
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </section>
 
-                    <span className="flex gap-4">
-                        <Link href={'https://www.facebook.com/?locale=pt_BR'} className="max-w-[30%]">
-                            <Image
-                                alt="facebook"
-                                src={facebook}
-                                objectFit="contain"
-                                quality={100}
-                            />
-                        </Link>
-
-                        <Link href={'https://www.instagram.com/'} className="max-w-[30%]">
-                            <Image
-                                alt="instagran"
-                                src={instagran}
-                                objectFit="contain"
-                                quality={100}
-                            />
-                        </Link>
-                    </span>
-                </span>
-            </section>
-
-            <section className="flex flex-col gap-4">
-                <h6 className="subTitle-footer font-semibold">Páginas</h6>
-
-                <nav className="flex flex-col footer-nav gap-2">
-                    <Link href={'/about'}>
-                        About
-                    </Link>
-
-                    <Link href={'/menu/coffee'}>
-                        Menu
-                    </Link>
-
-                    <Link href={'/plans'}>
-                        Plans
-                    </Link>
-
-                    <Link href={'/contact'}>
-                        Contact
-                    </Link>
-                </nav>
-            </section>
-
-            <section className="flex flex-col gap-4 tree">
-                <h6 className="font-semibold subTitle-footer">News Latters</h6>
-                <span className="flex gap-2">
-                    <input type="email" placeholder="Email" className="px-1 text-black outline-none" />
-                    <Image
-                        src={send}
-                        objectFit="contain"
-                        quality={100}
-                        className="cursor-pointer"
-                    />
-                </span>
-            </section>
-        </footer>
-    );
+        <section className="col-span-2 flex flex-col items-center gap-4 border-t border-white pt-6 md:col-span-1 md:items-start md:justify-self-end md:border-0 md:pt-0">
+          <h2 className="text-2xl font-semibold">Newsletter</h2>
+          <Newsletter />
+        </section>
+      </div>
+      <p className="mx-auto mt-10 max-w-6xl text-center text-xs text-white/70">
+        Site de demonstração: nenhuma compra, cobrança ou mensagem é real.
+      </p>
+    </footer>
+  );
 }

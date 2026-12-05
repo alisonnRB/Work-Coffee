@@ -1,60 +1,34 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import Image from "next/image";
+import Link from "next/link";
 
-import SwitOn from '../../../assets/switOn.svg';
-import SwitOff from '../../../assets/switOff.svg';
+import switOn from "@/assets/switOn.svg";
+import switOff from "@/assets/switOff.svg";
+import saltOn from "@/assets/saltOn.svg";
+import saltOff from "@/assets/saltOff.svg";
+import coffeeOn from "@/assets/CoffeeOn.svg";
+import coffeeOff from "@/assets/CoffeeOff.svg";
 
-import SaltOn from '../../../assets/saltOn.svg';
-import SaltOff from '../../../assets/saltOff.svg';
-
-import CoffeeOn from '../../../assets/CoffeeOn.svg';
-import CoffeeOff from '../../../assets/CoffeeOff.svg';
-
-import './index.css';
+const filters = [
+  { type: "coffee", label: "Cafés", on: coffeeOn, off: coffeeOff },
+  { type: "salt", label: "Salgados", on: saltOn, off: saltOff },
+  { type: "swit", label: "Doces", on: switOn, off: switOff },
+];
 
 export default function Filter({ food }) {
-
-    return (
-        <section className="flex justify-center w-full py-[5%]">
-
-            <span className='flex items-end justify-center gap-[30%]'>
-
-                <Link href={'/menu/coffee'} className='min-w-[30%] option'>
-                    <Image
-                        alt='icone de filtro, café'
-                        src={food == 'coffee' ? CoffeeOn : CoffeeOff}
-                        quality={100}
-                        objectFit='contain'
-                        className='cursor-pointer relative bottom-[1vw]'
-                    />
-                </Link>
-
-
-                <Link href={'/menu/salt'} className='min-w-[30%] option'>
-                    <Image
-                        alt='icone de filtro, salgados'
-                        src={food == 'salt' ? SaltOn : SaltOff}
-                        quality={100}
-                        objectFit='contain'
-                        className='relative cursor-pointer'
-                    />
-                </Link>
-
-
-
-                <Link href={'/menu/swit'} className='min-w-[30%] option'>
-                    <Image
-                        alt='icone de filtro, doces'
-                        src={food == 'swit' ? SwitOn : SwitOff}
-                        quality={100}
-                        objectFit='contain'
-                        className='relative cursor-pointer'
-                    />
-                </Link>
-
-
-            </span>
-
-        </section>
-    );
+  return (
+    <nav aria-label="Categorias do menu" className="flex justify-center gap-8 py-10 sm:gap-20">
+      {filters.map(({ type, label, on, off }) => (
+        <Link
+          key={type}
+          href={`/menu/${type}`}
+          scroll={false}
+          aria-current={food === type ? "page" : undefined}
+          className="flex w-20 flex-col items-center justify-end gap-2 text-sm text-black aria-[current=page]:font-bold"
+        >
+          <Image src={food === type ? on : off} alt="" className="h-12 w-auto" />
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
 }

@@ -1,11 +1,13 @@
-import Capa from '../../components/AboutPageComponents/capa';
-import AboutText from '../../components/AboutPageComponents/about';
+import Capa from "@/components/AboutPageComponents/capa";
+import AboutText from "@/components/AboutPageComponents/about";
+
+export const metadata = { title: "Sobre" };
 
 export default function About() {
-    return (
-        <main className="w-full flex flex-col bg-white">
-            <Capa />
-            <AboutText />
-        </main>
-    );
+  return (
+    <main className="flex w-full flex-col bg-white">
+      <Capa />
+      <AboutText />
+    </main>
+  );
 }

@@ -1,7 +1,0 @@
-.aboutTitle {
-    font-size: clamp(.8rem, 3.5vw, 4rem);
-}
-
-.aboutText{
-    font-size: clamp(.3em, 1.8vw, 1.7rem);
-}
