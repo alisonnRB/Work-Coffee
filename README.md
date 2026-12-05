@@ -1,120 +1,100 @@
+<div align="center">
+
 # ☕ WorkCoffee
 
-**WorkCoffee** é um site conceito para uma cafeteria inovadora com um modelo de negócio único: os clientes pagam pelo tempo de uso do espaço, que é projetado para produtividade, estudo e relaxamento. O projeto foi desenvolvido para ser uma vitrine digital, apresentando a proposta, o ambiente e os serviços da cafeteria.
+**Site institucional de uma cafeteria-coworking onde o cliente paga pelo tempo no espaço: cardápio filtrável, planos por hora e contato.**
 
-![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000?logo=vercel)
-![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css)
+[![Demo](https://img.shields.io/badge/demo-online-2ea44f?style=for-the-badge&logo=vercel)](https://work-coffee.vercel.app/)
 
-## 🚀 Demonstração
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-> Projeto apenas demonstrativo: nenhuma compra, cobrança, inscrição ou mensagem é real. Os dados de contato, preços e itens do cardápio são fictícios.
+**[🔗 Ver o site no ar](https://work-coffee.vercel.app/)**
 
-Acesse o site em produção: [https://work-coffee.vercel.app/](https://work-coffee.vercel.app/)
+</div>
 
-## ✨ Sobre o Projeto
+> Projeto demonstrativo: nenhuma compra, cobrança, inscrição ou mensagem é real. Contatos, preços e itens do cardápio são fictícios.
 
-A WorkCoffee foi criada com o propósito de oferecer o ambiente perfeito para quem busca concentração e conforto. Diferente de uma cafeteria tradicional, aqui o foco é no espaço e na experiência. O site comunica essa proposta de forma clara e elegante.
+---
 
-### Navegação e Seções
+## 🎯 Propósito
 
-- **Home:** Introdução visual e chamada principal para o conceito da cafeteria.
-- **About:** Explica a missão da WorkCoffee de criar um ambiente sereno e tranquilo para trabalho e estudo.
-- **Menu:** Exibe um catálogo dos cafés e bebidas disponíveis, com descrições e preços.
-- **Plans:** Apresenta o modelo de negócio de cobrança por hora, destacando o valor de R$ 5,00/h.
-- **Contact:** Informações de contato e formulário simulado (nada é enviado).
+Muita gente trabalha ou estuda em cafeterias, mas o ambiente nem sempre ajuda: barulho, pressa para liberar a mesa, nenhuma tomada livre. A **WorkCoffee** é o conceito de uma cafeteria pensada para isso: o cliente paga pelo **tempo de uso do espaço** (R$ 5,00/h) e encontra um lugar silencioso e confortável para produzir.
 
-## 🛠️ Tecnologias Utilizadas
+O site precisava explicar um modelo de negócio pouco comum de forma clara e convidativa, e por isso cada página responde a uma dúvida do visitante: o que é, como funciona, o que tem para comer e quanto custa.
 
-Este projeto foi construído com as seguintes tecnologias:
+## ✨ Funcionalidades
 
-- **[Next.js 16](https://nextjs.org/):** Framework React para renderização e estruturação do site.
-- **[React 19](https://react.dev/):** Biblioteca para construção da interface do usuário.
-- **[Tailwind CSS 4](https://tailwindcss.com/):** Framework de CSS utilitário para estilização rápida e responsiva.
-- **[Docker](https://www.docker.com/):** Empacotamento da aplicação para rodar em qualquer ambiente.
-- **[Vercel](https://vercel.com/):** Plataforma para deploy e hospedagem.
+- **Home** com a proposta da cafeteria e chamadas para as outras páginas.
+- **Sobre** com a missão e o ambiente.
+- **Cardápio** de cafés, bebidas e comidas com **filtro por tipo**, cada um com sua própria URL.
+- **Planos** com o modelo de cobrança por hora.
+- **Contato** com formulário (simulado) e **newsletter** no rodapé.
 
-## 📦 Estrutura de Pastas
+## 💡 Destaques técnicos
 
-A estrutura principal do projeto é:
+- **Geração estática (SSG)** das páginas do cardápio com `generateStaticParams` e `dynamicParams = false`: cada categoria vira uma página HTML pronta no build, e qualquer outra rota retorna 404.
+- **Conteúdo separado da interface**: o cardápio fica em um único módulo de dados (`src/script/menu.js`), e os componentes só o renderizam.
+- **Componentes organizados por página** (`AboutPageComponents`, `MenuPageComponents`, `PlansPageComponents`…), facilitando a manutenção.
+- **Metadados por página** com a API `metadata` do App Router.
+- **Docker** com alvos de desenvolvimento (hot reload) e produção.
 
-Work-Coffee/\
-├── public/ # Arquivos estáticos (imagens, ícones, etc.) \
-├── src/\
-│ └── app/ # Diretório principal da aplicação Next.js (App Router)\
-│ ├── about/ # Página "Sobre"\
-│ ├── contact/ # Página "Contato"\
-│ ├── menu/ # Página "Menu"\
-│ ├── plans/ # Página "Planos"\
-│ ├── globals.css # Estilos globais e tema do Tailwind\
-│ ├── layout.js # Layout raiz da aplicação\
-│ └── page.js # Página inicial (Home)\
-├── eslint.config.mjs # Configuração do ESLint\
-├── Dockerfile # Imagem Docker (desenvolvimento e produção)\
-├── compose.yaml # Serviços do Docker Compose\
-├── .gitignore # Arquivos ignorados pelo Git\
-├── jsconfig.json # Configuração do caminho base para importações\
-├── next.config.mjs # Configuração do Next.js\
-├── package.json # Dependências e scripts do projeto\
-└── postcss.config.mjs # Configuração do PostCSS para o Tailwind\
+## 🛠️ Stack
 
+| Camada | Tecnologias |
+|---|---|
+| Front-end | Next.js 16 (App Router, SSG), React 19 |
+| Estilo | Tailwind CSS 4 |
+| Qualidade | ESLint 9 |
+| Infra | Docker, Docker Compose, Vercel |
 
+## 🚀 Como executar
 
-## 🐳 Como Executar com Docker
+### Com Docker
 
-Requer apenas Docker e Docker Compose.
-
-**Produção** (imagem otimizada):
 ```bash
-docker compose up --build -d
+docker compose up --build -d                  # produção em http://localhost:3000
+docker compose --profile dev up --build dev   # desenvolvimento com hot reload
+docker compose down                           # parar
 ```
-Acesse http://localhost:3000. Para parar: `docker compose down`.
 
-**Desenvolvimento** (com hot reload):
+Depois de alterar dependências no modo dev, recrie o volume: `docker compose --profile dev up --build -V dev`. Para usar outra porta: `PORT=8080 docker compose up --build -d`.
+
+### Sem Docker (Node.js 20.9+)
+
 ```bash
-docker compose --profile dev up --build dev
+git clone https://github.com/alisonnRB/Work-Coffee.git
+cd Work-Coffee
+npm install
+npm run dev   # http://localhost:3000
 ```
-Depois de alterar dependências, recrie o volume: `docker compose --profile dev up --build -V dev`.
 
-Para usar outra porta: `PORT=8080 docker compose up --build -d`.
+## 📁 Estrutura
 
-## 💻 Como Executar o Projeto Localmente
+```
+src/
+├── app/
+│   ├── about/      # Sobre
+│   ├── contact/    # Contato
+│   ├── menu/       # Cardápio e menu/[type] (gerado estaticamente)
+│   ├── plans/      # Planos
+│   └── page.js     # Home
+├── components/     # Componentes agrupados por página
+└── script/         # Dados do cardápio
+```
 
-Para rodar este projeto em sua máquina, siga os passos abaixo.
+## 🗺️ Próximos passos
 
-### Pré-requisitos
+- Reserva de mesas e horários.
+- Cardápio e planos gerenciados por um CMS.
+- Testes com Jest e React Testing Library.
 
-Certifique-se de ter o Node.js (versão 20.9 ou superior) e o npm instalados.
+## 👤 Autor
 
-### Passo a Passo
+Desenvolvido por **Álison De Rozado Batista**.
 
-1.  **Clone o repositório:**
-    ```bash
-    git clone https://github.com/alisonnRB/Work-Coffee.git
-    cd Work-Coffee
-    ```
-
-2. **instale as dependências**
-    ```bash
-    npm install
-    ```
-
-3. **Execute o servidor de desenvolvimento:**
-    ```bash
-    npm run dev
-    ```
-
-4. **Abra o navegador:**\
-Acesse http://localhost:3000 para ver o resultado.
-
-
-## 🧠 Aprendizados e Melhorias Futuras
-
-Este projeto foi uma ótima oportunidade para praticar a criação de interfaces com Next.js e Tailwind CSS. Para o futuro, algumas melhorias podem ser implementadas:
-
-    Funcionalidade de Reserva (simulada): Adicionar um sistema para reservar mesas/horas.
-
-    Integração com CMS: Conectar a um CMS para gerenciar o menu e os planos de forma dinâmica.
-
-    Testes: Adicionar testes unitários e de integração com Jest e React Testing Library.
-
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alisonrbatista/)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-111111?style=flat-square&logo=vercel&logoColor=white)](https://new-portifolio-iota.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/alisonnRB)
